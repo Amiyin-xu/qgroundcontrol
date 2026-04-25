@@ -74,12 +74,26 @@ Item {
                         height:     parent.height
                         spacing:    0
 
-                        QGCToolBarButton {
+                        QGCButton {
                             id:                 qgcButton
-                            Layout.fillHeight:  true
-                            icon.source:        "/res/QGCLogoFull.svg"
-                            logo:               true
+                            text: "功能控制"
                             onClicked:          mainWindow.showToolSelectDialog()
+                            Layout.fillHeight:  false
+                            Layout.preferredHeight: parent.height * 0.7                          //调整高度
+                            Layout.preferredWidth:  ScreenTools.defaultFontPixelWidth * 15       //调整宽度
+                            Layout.alignment:       Qt.AlignVCenter                              //垂直居中
+                            Layout.rightMargin:     ScreenTools.defaultFontPixelWidth * 3        //与右边间隔
+
+                            //背景颜色、透明度等等
+                            background: Rectangle {
+                                implicitWidth:  100
+                                implicitHeight: 40
+                                // 如果按下显示高亮色，否则显示半透明背景或透明
+                                color:          qgcButton.pressed ? qgcPal.buttonHighlight : (qgcButton.hovered ? "#33ffffff" : "transparent")
+                                border.color:   qgcPal.buttonText // 边框颜色
+                                border.width:   1
+                                radius:         15                                               // 圆角
+                            }
                         }
 
                         MainStatusIndicator {
@@ -90,7 +104,7 @@ Item {
 
                     QGCButton {
                         id:         disconnectButton
-                        text:       qsTr("Disconnect")
+                        text:       qsTr("断开连接")
                         onClicked:  _activeVehicle.closeVehicle()
                         visible:    _activeVehicle && _communicationLost
                     }
