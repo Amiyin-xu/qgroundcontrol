@@ -57,6 +57,15 @@ Item {
         // 只有当全局开关打开时才显示
         visible: mainWindow.showMyCustomActionWindow
 
+        //初始化：当窗口可见性发生变化时触发
+        onVisibleChanged: {
+            if (visible) {
+                // 当窗口被打开时，清空文本框，提示用户点击
+                coordInput.text = "" 
+                coordInput.placeholderText = "请在地图上点击选择坐标"
+            }
+        }
+
         // 关闭链接
         QGCButton {
             id: closeButton
@@ -106,8 +115,17 @@ Item {
             QGCTextField {
                 id: coordInput
                 Layout.fillWidth: true
-                placeholderText:  "纬度, 经度 (例如: 30.5, 114.3)"
-                // 清爽外观：可以设置自定义 background，这里先用默认
+                placeholderText:  "请在地图上点击选择坐标"
+                
+                Connections {
+                    target: mainWindow
+                    function onLastMapClickCoordChanged() {
+                        // 当地图被点击，全局变量更新时，执行以下转换
+                        var lat = mainWindow.lastMapClickCoord.latitude.toFixed(6) // 保留6位小数
+                        var lon = mainWindow.lastMapClickCoord.longitude.toFixed(6)
+                        coordInput.text = lat + ", " + lon
+                    }
+                }
             }
 
             // 按钮组

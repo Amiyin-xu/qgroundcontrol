@@ -715,26 +715,6 @@ FlightMap {
 
                     QGCButton {
                         Layout.fillWidth:   true
-                        text:               qsTr("Set home here")
-                        visible:            globals.guidedControllerFlyView.showSetHome
-                        onClicked: {
-                            mapClickDropPanel.close()
-                            globals.guidedControllerFlyView.confirmAction(globals.guidedControllerFlyView.actionSetHome, mapClickCoord)
-                        }
-                    }
-
-                    QGCButton {
-                        Layout.fillWidth:   true
-                        text:               qsTr("Set Estimator Origin")
-                        visible:            globals.guidedControllerFlyView.showSetEstimatorOrigin
-                        onClicked: {
-                            mapClickDropPanel.close()
-                            globals.guidedControllerFlyView.confirmAction(globals.guidedControllerFlyView.actionSetEstimatorOrigin, mapClickCoord)
-                        }
-                    }
-
-                    QGCButton {
-                        Layout.fillWidth:   true
                         text:               qsTr("Set Heading")
                         visible:            globals.guidedControllerFlyView.showChangeHeading
                         onClicked: {
@@ -754,15 +734,20 @@ FlightMap {
     }
 
     onMapClicked: (position) => {
+        var clickCoord = _root.toCoordinate(position, false /* clipToViewPort */)   //从if中提出放到开头，优先计算经纬度
+
+        if (mainWindow.showMyCustomActionWindow) {                                  //当打开窗口后执行
+            mainWindow.lastMapClickCoord = clickCoord                               //赋值给全局变量
+            return                                                                  //屏蔽掉后续的所有原本的地图点击逻辑
+        }
+
         if (!globals.guidedControllerFlyView.guidedUIVisible &&
             (globals.guidedControllerFlyView.showGotoLocation || globals.guidedControllerFlyView.showOrbit ||
              globals.guidedControllerFlyView.showROI || globals.guidedControllerFlyView.showSetHome ||
              globals.guidedControllerFlyView.showSetEstimatorOrigin)) {
 
-            position = Qt.point(position.x, position.y)
-            var clickCoord = _root.toCoordinate(position, false /* clipToViewPort */)
-            // For some strange reason using mainWindow in mapToItem doesn't work, so we use globals.parent instead which also gets us mainWindow
-            position = _root.mapToItem(globals.parent, position)
+            var pointPosition = Qt.point(position.x, position.y)
+            var mappedPosition = _root.mapToItem(globals.parent, pointPosition)
             var dropPanel = mapClickDropPanelComponent.createObject(mainWindow, { mapClickCoord: clickCoord, clickRect: Qt.rect(position.x, position.y, 0, 0) })
             dropPanel.open()
         }

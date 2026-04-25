@@ -15,7 +15,9 @@ import QGroundControl.Toolbar
 /// @brief Native QML top level window
 /// All properties defined here are visible to all QML pages.
 ApplicationWindow {
-    property bool showMyCustomActionWindow: false   // 声明
+    property bool showMyCustomActionWindow: false                           // 声明：用于菜单栏唤醒窗口
+    property var  lastMapClickCoord: QtPositioning.coordinate(0, 0)         // 声明：用于存储地图点击位置
+    
     id:         mainWindow
     visible:    true
     // The special casing for android prevents white bars from showing up on the edges of the screen with newer android versions
