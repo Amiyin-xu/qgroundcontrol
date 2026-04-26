@@ -43,8 +43,8 @@ Item {
     // 窗口主体：居中显示，背景半透明深色
     Rectangle {
         id: customWindow
-        width:  400
-        height: 250
+        width:  350
+        height: 180
         color:  qgcPal.window
         border.color: qgcPal.windowShade
         radius: 5
@@ -123,7 +123,7 @@ Item {
                         // 当地图被点击，全局变量更新时，执行以下转换
                         var lat = mainWindow.lastMapClickCoord.latitude.toFixed(6) // 保留6位小数
                         var lon = mainWindow.lastMapClickCoord.longitude.toFixed(6)
-                        coordInput.text = lat + ", " + lon
+                        coordInput.text = `经度：${lon}, 纬度：${lat}`
                     }
                 }
             }
