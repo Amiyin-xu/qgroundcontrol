@@ -17,7 +17,7 @@ Rectangle {
     clip:           true
 
     property bool _settingEnableMVPanel:    QGroundControl.settingsManager.appSettings.enableMultiVehiclePanel.value
-    property bool  _multipleVehicles:       QGroundControl.multiVehicleManager.vehicles.count > 1
+    property bool  _multipleVehicles:       QGroundControl.multiVehicleManager.vehicles.count > 0   //1改为0：1架飞机也有UI显示
     property var   vehicles:                QGroundControl.multiVehicleManager.vehicles
     property var   selectedVehicles:        QGroundControl.multiVehicleManager.selectedVehicles
     property real  contentWidth:            Math.max(
