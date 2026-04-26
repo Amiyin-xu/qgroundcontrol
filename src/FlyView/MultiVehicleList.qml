@@ -178,6 +178,9 @@ Item {
                         Layout.rightMargin:   compassWidget.width / 4
                         Layout.alignment:     Qt.AlignCenter
 
+                        //用于避障功能
+                        property bool _avoidanceEnabled: _vehicle && _vehicle.objectAvoidance && _vehicle.objectAvoidance.minDistance > 0
+
                         QGCLabel {
                             Layout.alignment:     Qt.AlignHCenter
                             text:                 _vehicle ? qsTr("模式：") + flightModeToChinese(_vehicle.flightMode) : qsTr("模式：未知")
@@ -193,12 +196,9 @@ Item {
                         }
 
                         QGCLabel {
-                        text: "避障功能: " + (_vehicle && _vehicle.objectAvoidance ? 
-                                        (_vehicle.objectAvoidance.enabled ? "已开启" : "未开启") : 
-                                        "不支持")
-                        // 如果开启了避障，文字显示为绿色以作提示
-                        color: (_vehicle && _vehicle.objectAvoidance && _vehicle.objectAvoidance.enabled) ? qgcPal.colorGreen : qgcPal.text
-                        font.pointSize: ScreenTools.defaultFontPointSize
+                        text:               qsTr("避障功能：") + ((_vehicle && _vehicle.objectAvoidance && _vehicle.objectAvoidance.minDistance > 0) ? qsTr("已开启") : qsTr("已关闭"))
+                        color:              qgcPal.text
+                        font.pointSize:     ScreenTools.defaultFontPointSize
                         }
                     }
                 }
@@ -232,18 +232,6 @@ Item {
                         text:               _vehicle ? qsTr("经度：") + Number(_vehicle.longitude).toFixed(6) : qsTr("经度：0.000000")
                         color:              qgcPal.text
                         font.pointSize:     ScreenTools.defaultFontPointSize
-                    }
-                }
-
-                // 3. 底部：全局控制状态读取
-                Row {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    spacing: _margin / 2
-
-                    QGCLabel {
-                        text:               qsTr("避障：") + (VehicleControlState.getObstacleAvoidance(_vehicle.id) ? qsTr("开") : qsTr("关"))
-                        color:              qgcPal.text
-                        font.pointSize:     ScreenTools.smallFontPointSize
                     }
                 }
             }

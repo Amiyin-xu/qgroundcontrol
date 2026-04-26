@@ -9,6 +9,8 @@ ToolIndicatorPage {
     id: root
 
     property real _toolButtonHeight: ScreenTools.defaultFontPixelHeight * 3
+    property var _activeVehicle: QGroundControl.multiVehicleManager.activeVehicle       //这两行用于避障功能↓↓↓
+    readonly property bool _obstacleAvoidanceEnabled: _activeVehicle && _activeVehicle.objectAvoidance && _activeVehicle.objectAvoidance.minDistance > 0
 
     contentComponent: Component {
         GridLayout {
@@ -46,12 +48,22 @@ ToolIndicatorPage {
             SubMenuButton {
                 implicitHeight: root._toolButtonHeight
                 Layout.fillWidth: true
-                text: "避障：关"
+                text: qsTr("避障：") + (root._obstacleAvoidanceEnabled ? qsTr("开") : qsTr("关"))
                 imageResource: "/res/waves.svg" 
                 onClicked: {
                     if (mainWindow.allowViewSwitch()) {
                         mainWindow.closeIndicatorDrawer()
-                        console.log("触发：避障开关切换")
+
+                        //发送mavlink消息给无人机
+                        if (root._activeVehicle) {
+                            const targetState = root._obstacleAvoidanceEnabled ? 0 : 1
+                            
+                            // 31000：用于切换避障功能的自定义命令ID
+                            // 这里发送compId=0会被当成MAV_COMP_ID_ALL，QGC 明确不支持用它发该命令，改用1（autopilot component）
+                            root._activeVehicle.sendCommand(1, 31000, true, targetState, 0, 0, 0, 0, 0, 0)
+                        } else {
+                            console.log("未找到 activeVehicle，无法发送避障控制指令")
+                        }
                     }
                 }
             }
@@ -84,7 +96,7 @@ ToolIndicatorPage {
                 onClicked: {
                     if (mainWindow.allowViewSwitch()) {
                         mainWindow.closeIndicatorDrawer()
-                        mainWindow.showMyCustomActionWindow = true //MainWindow.qml中的声明
+                        mainWindow.showMyCustomActionWindow = true          //MainWindow.qml中的声明
                     }
                 }
             }

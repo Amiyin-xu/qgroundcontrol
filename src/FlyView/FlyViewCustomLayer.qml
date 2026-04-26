@@ -162,18 +162,16 @@ Item {
                     enabled:            globals.activeVehicle !== null 
                     
                     onClicked: {
-                        if (globals.activeVehicle) {
-                            // 1. 调用 QGC 内部的返航动作指令
-                            // 参数1: 动作类型为 actionReturntoLaunch
-                            // 参数2: 返航动作不需要指定新的坐标，所以传 undefined 或 null
-                            globals.guidedControllerFlyView.confirmAction(
-                                globals.guidedControllerFlyView.actionReturntoLaunch, 
-                                undefined
-                            )
-                            
-                            // 2. 执行完动作后建议关闭自定义窗口
-                            mainWindow.showMyCustomActionWindow = false
-                        }
+                        var activeVehicle = QGroundControl.multiVehicleManager.activeVehicle
+                        if (activeVehicle) {
+                            // 调用 QGC 原生的动作确认机制，弹出滑动条
+                            globals.guidedControllerFlyView.confirmAction(globals.guidedControllerFlyView.actionRTL)
+                        } else {
+                            console.log("错误：未连接飞行器")
+                        } 
+                        // 执行完动作后关闭自定义窗口
+                        //mainWindow.showMyCustomActionWindow = false
+    
                     }
                 }
             }
