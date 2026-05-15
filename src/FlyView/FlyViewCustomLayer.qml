@@ -120,10 +120,11 @@ Item {
                 Connections {
                     target: mainWindow
                     function onLastMapClickCoordChanged() {
-                        // 当地图被点击，全局变量更新时，执行以下转换
-                        var lat = mainWindow.lastMapClickCoord.latitude.toFixed(6) // 保留6位小数
-                        var lon = mainWindow.lastMapClickCoord.longitude.toFixed(6)
-                        coordInput.text = `经度：${lon}, 纬度：${lat}`
+                        // 与 GeoTagPage 等一致：纬度, 经度（小数点六位，英文逗号分隔）
+                        var c = mainWindow.lastMapClickCoord
+                        if (c && c.isValid) {
+                            coordInput.text = c.latitude.toFixed(6) + ", " + c.longitude.toFixed(6)
+                        }
                     }
                 }
             }
