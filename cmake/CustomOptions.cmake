@@ -12,7 +12,8 @@ include(BuildConfig)
 # Application Metadata
 # ============================================================================
 
-set(QGC_APP_NAME "QGroundControl" CACHE STRING "Application name")
+#下面这行修改了QGC_APP_NAME的值，原本是"QGroundControl"，现在改成了"QGC-DHU"
+set(QGC_APP_NAME "QGC-DHU" CACHE STRING "Application name")
 string(TIMESTAMP _copyright_year "%Y")
 set(QGC_APP_COPYRIGHT "Copyright (c) ${_copyright_year} QGroundControl. All rights reserved." CACHE STRING "Copyright notice")
 set(QGC_APP_DESCRIPTION "Open Source Ground Control App" CACHE STRING "Application description")
@@ -28,7 +29,9 @@ set(QGC_SETTINGS_VERSION "9" CACHE STRING "Settings schema version")
 # ============================================================================
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" OFF)
-option(QGC_STABLE_BUILD "Stable release build (disables daily build features)" OFF)
+
+#这行修改了QGC_STABLE_BUILD的值，原本是ON，现在改成了OFF
+option(QGC_STABLE_BUILD "Stable release build (disables daily build features)" ON)
 option(QGC_USE_CACHE "Enable compiler caching (ccache/sccache)" ON)
 option(QGC_UNITY_BUILD "Enable unity builds for faster compilation" OFF)
 option(QGC_BUILD_INSTALLER "Build platform installers/packages" ON)
