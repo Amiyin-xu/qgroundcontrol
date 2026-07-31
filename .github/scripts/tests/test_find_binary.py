@@ -31,7 +31,7 @@ class TestGetBinaryName:
         assert get_binary_name("macos") == "QGroundControl.app"
 
     def test_windows_binary(self) -> None:
-        assert get_binary_name("windows") == "QGroundControl.exe"
+        assert get_binary_name("windows") == "QGC-DHU.exe"
 
 
 class TestFindBinary:
@@ -71,13 +71,13 @@ class TestFindBinary:
 
     def test_find_windows_exe(self, tmp_path: Path) -> None:
         build_dir = tmp_path / "build"
-        binary = build_dir / "QGroundControl.exe"
+        binary = build_dir / "QGC-DHU.exe"
         binary.parent.mkdir(parents=True)
         binary.write_text("binary", encoding="utf-8")
 
         result = find_binary(build_dir, platform="windows")
         assert result is not None
-        assert result.name == "QGroundControl.exe"
+        assert result.name == "QGC-DHU.exe"
 
     def test_find_macos_app(self, tmp_path: Path) -> None:
         build_dir = tmp_path / "build"

@@ -151,7 +151,7 @@ jobs:
       - name: Attest Windows EXE
         uses: actions/attest-sbom@v4
         with:
-          subject-path: artifacts/**/QGroundControl*.exe
+          subject-path: artifacts/**/QGC-DHU*.exe
           sbom-path: sbom.spdx.json
         continue-on-error: true
 

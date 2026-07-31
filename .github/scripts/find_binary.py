@@ -5,7 +5,7 @@ Handles different build layouts:
     - build/QGroundControl (single-config generators like Ninja)
     - build/Release/QGroundControl (multi-config generators)
     - build/Debug/QGroundControl (multi-config generators)
-    - Windows: .exe extension
+    - Windows: QGC-DHU.exe
     - macOS: .app bundle
 
 Usage:
@@ -48,7 +48,7 @@ def detect_platform() -> str:
 def get_binary_name(platform: str) -> str:
     """Get binary name for platform."""
     if platform == "windows":
-        return "QGroundControl.exe"
+        return "QGC-DHU.exe"
     elif platform == "macos":
         return "QGroundControl.app"
     else:
